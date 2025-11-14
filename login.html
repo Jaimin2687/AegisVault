@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisVault · Command Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="auth-body">
+    <div class="cosmic-field" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <span class="orb orb-4"></span>
+    </div>
+
+    <header class="command-header" role="banner">
+        <div class="header-inner">
+            <div class="command-identity">
+                <span class="logo-emblem" aria-hidden="true">
+                    <i class="fas fa-shield-alt"></i>
+                </span>
+                <div class="logo-copy">
+                    <span class="logo-title">AegisVault Command</span>
+                    <span class="logo-subtitle">Clearance Node</span>
+                </div>
+            </div>
+            <div class="command-status" aria-label="Operations telemetry">
+                <span class="console-chip console-chip--status"><i class="fas fa-satellite-dish" aria-hidden="true"></i> Link Secure</span>
+                <span class="console-chip"><i class="fas fa-user-shield" aria-hidden="true"></i> Agent Access: <strong>Required</strong></span>
+                <span class="console-chip"><i class="fas fa-broadcast-tower" aria-hidden="true"></i> AES-256 Shield</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-main" role="main">
+        <section class="auth-card glass-panel" aria-labelledby="login-title">
+            <div class="section-lead">
+                <span class="section-tag">Secure ingress</span>
+                <h1 id="login-title">Authenticate to enter the vault</h1>
+                <p>Confirm clearance, synchronize with command oversight, and step inside the aurora-protected dashboard environment.</p>
+            </div>
+
+            <form id="login-form" class="auth-form" action="login.php" method="post" novalidate>
+                <input type="hidden" name="action" value="login">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                        <input type="text" id="login-username" name="username" required placeholder="Agent codename">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                        <input type="password" id="login-password" name="password" required placeholder="Access cipher">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                    Engage access
+                </button>
+            </form>
+
+            <p class="aux-link">Need deployment clearance? <a href="register.php">Provision a new account</a></p>
+            <div id="message" class="inline-message" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="intel-card glass-panel" aria-label="Vault capabilities">
+            <div class="section-lead">
+                <span class="section-tag">Mission intel</span>
+                <h2>Defense systems online</h2>
+                <p>Every authenticated session unlocks the same operational console that powers AegisVault command.</p>
+            </div>
+            <div class="intel-grid">
+                <article class="intel-item">
+                    <div class="intel-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <div>
+                        <h3>Data Structures</h3>
+                        <p>Constant-time credential orchestration routed through bespoke trie, stack, and queue pipelines.</p>
+                    </div>
+                </article>
+                <article class="intel-item">
+                    <div class="intel-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <div>
+                        <h3>Quantum Encryption</h3>
+                        <p>AES-256 fortification with adaptive entropy monitoring mirrored from the dashboard core.</p>
+                    </div>
+                </article>
+                <article class="intel-item">
+                    <div class="intel-icon" aria-hidden="true"><i class="fas fa-search"></i></div>
+                    <div>
+                        <h3>Signal Discovery</h3>
+                        <p>Lightning-fast retrieval tuned to the operative console’s search telemetry.</p>
+                    </div>
+                </article>
+            </div>
+        </aside>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="login.js"></script>
+</body>
+</html>

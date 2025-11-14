@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisVault - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <div class="cosmic-field" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <span class="orb orb-4"></span>
+    </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content" data-tilt>
+            <div class="logo">
+                <div class="logo-emblem">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-copy">
+                    <span class="logo-title">AegisVault Command</span>
+                    <span class="logo-subtitle">Cyber Defense Ops Center</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="sidebar-toggle" class="btn-secondary sidebar-toggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button id="add-credential-btn" class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Launch Intake
+                </button>
+                <button id="settings-btn" class="btn-secondary" aria-label="Open settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button id="logout-btn" class="btn-secondary" aria-label="Log out">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+        <div class="header-console">
+            <span class="console-chip console-chip--status"><i class="fas fa-satellite-dish"></i> Link Secure</span>
+            <span class="console-chip"><i class="fas fa-network-wired"></i> Nodes Active: <strong>12</strong></span>
+            <span class="console-chip"><i class="fas fa-user-shield"></i> Agent Clearance: <strong>ALPHA</strong></span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+
+    <main class="main-content">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar" aria-label="Primary">
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Command</span>
+                </a>
+                <a href="#credentials" class="nav-item" data-section="credentials">
+                    <i class="fas fa-key"></i>
+                    <span>Vault</span>
+                </a>
+                <a href="#favorites" class="nav-item" data-section="favorites">
+                    <i class="fas fa-star"></i>
+                    <span>Starred</span>
+                </a>
+                <a href="#groups" class="nav-item" data-section="groups">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Clusters</span>
+                </a>
+                <a href="#generator" class="nav-item" data-section="generator">
+                    <i class="fas fa-magic"></i>
+                    <span>Forge</span>
+                </a>
+                <a href="#export" class="nav-item" data-section="export">
+                    <i class="fas fa-download"></i>
+                    <span>Extraction</span>
+                </a>
+            </nav>
+
+            <!-- Stats Panel removed per user request -->
+        </aside>
+
+        <!-- Main Panel -->
+        <section class="main-panel">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="mission-banner" data-tilt>
+                    <div class="mission-code">Operation // Sentinel</div>
+                    <h1>Welcome back, Agent.</h1>
+                    <p>Your vault remains uncompromised. Review mission metrics, deploy credentials to field units, and maintain encryption dominance across the grid.</p>
+                    <div class="mission-meta">
+                        <span class="mission-chip"><i class="fas fa-shield-virus"></i> Vault Integrity: <strong>100%</strong></span>
+                        <span class="mission-chip"><i class="fas fa-broadcast-tower"></i> Signal Encryption: AES-256</span>
+                        <span class="mission-chip"><i class="fas fa-history"></i> Last breach attempt: 16m ago</span>
+                    </div>
+                </div>
+                <div class="section-header">
+                    <span class="section-tag">Sector 01 · Mission Pulse</span>
+                    <h2>Operations Console</h2>
+                    <p>Tune into live telemetry for every encrypted asset under your command.</p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card" data-tilt>
+                        <div class="stat-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="dashboard-total">0</h3>
+                            <p>Total Credentials</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-tilt>
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="dashboard-favorites">0</h3>
+                            <p>Priority Vaults</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-tilt>
+                        <div class="stat-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="dashboard-groups">0</h3>
+                            <p>Active Clusters</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-tilt>
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="dashboard-recent">0</h3>
+                            <p>Recent Access</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Credentials -->
+                <div class="recent-section">
+                    <h3>Recent Signal Traffic</h3>
+                    <div class="recent-card" data-tilt>
+                        <div id="recent-credentials" class="recent-content">
+                            <!-- Recent items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credentials Section -->
+            <div id="credentials-section" class="content-section">
+                <div class="section-header section-header--split">
+                    <div class="section-lead">
+            <span class="section-tag">Sector 02 · Vault Assets</span>
+            <h2>Credential Vault</h2>
+            <p>Query, sort, and deploy mission credentials to cleared operatives.</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="credential-search" placeholder="Search credentials...">
+                        </div>
+                        <select id="sort-select" class="sort-select" aria-label="Sort credentials">
+                            <option value="service">Sort by Service</option>
+                            <option value="date">Sort by Date</option>
+                            <option value="group">Sort by Group</option>
+                        </select>
+                        <select id="algorithm-select" class="sort-select" aria-label="Sorting algorithm">
+                            <option value="quick">Quick Sort</option>
+                            <option value="merge">Merge Sort</option>
+                            <option value="bubble">Bubble Sort</option>
+                        </select>
+                        <button id="recovery-bin-btn" class="btn-secondary" title="Recover deleted credentials" aria-label="Open recovery bin">
+                            <i class="fas fa-trash-restore"></i>
+                            <span class="recovery-badge hidden" id="recovery-count">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="credentials-list" class="credentials-grid">
+                    <!-- Credentials will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Favorites Section -->
+            <div id="favorites-section" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Sector 03 · Priority Signals</span>
+                    <h2>Starred Assets</h2>
+                    <p>Mission-critical credentials kept on immediate standby.</p>
+                </div>
+                <div id="favorites-list" class="credentials-grid">
+                    <!-- Favorite credentials will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Groups Section -->
+            <div id="groups-section" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Sector 04 · Cells & Divisions</span>
+                    <h2>Operational Clusters</h2>
+                    <p>Segment assets by division to maintain compartmentalization.</p>
+                </div>
+                <div id="groups-list" class="groups-grid">
+                    <!-- Groups will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Advanced search removed (Trie-based search deprecated) -->
+
+            <!-- Generator Section -->
+            <div id="generator-section" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Sector 05 · Cipher Forge</span>
+                    <h2>Password Forge</h2>
+                    <p>Forge unbreakable ciphers with adaptive entropy generators.</p>
+                </div>
+                <div class="generator-interface">
+                    <div class="generator-controls">
+                        <div class="control-group">
+                            <label for="password-length">Length:</label>
+                            <input type="range" id="password-length" min="8" max="32" value="12" title="Adjust password length">
+                            <span id="length-value" aria-live="polite">12</span>
+                        </div>
+                        <div class="checkbox-group">
+                            <label for="gen-uppercase"><input type="checkbox" id="gen-uppercase" checked> Uppercase</label>
+                            <label for="gen-numbers"><input type="checkbox" id="gen-numbers" checked> Numbers</label>
+                            <label for="gen-symbols"><input type="checkbox" id="gen-symbols" checked> Symbols</label>
+                            <label for="gen-ambiguous"><input type="checkbox" id="gen-ambiguous"> Exclude Ambiguous</label>
+                        </div>
+                    </div>
+                    <div class="generated-password">
+                        <input type="text" id="generated-password" readonly aria-label="Generated password" placeholder="Cipher output will materialize here">
+                        <button id="generate-btn" class="btn-primary" type="button" aria-label="Generate new password">
+                            <i class="fas fa-magic"></i>
+                            <span>Generate</span>
+                        </button>
+                        <button id="copy-password-btn" class="btn-secondary" type="button" aria-label="Copy password to clipboard" title="Click to copy generated password">
+                            <i class="fas fa-copy"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <div class="password-strength-display">
+                        <div class="strength-bar">
+                            <div id="strength-indicator" aria-hidden="true"></div>
+                        </div>
+                        <span id="strength-text" aria-label="Password strength" aria-live="polite">Medium</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <div id="export-section" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Sector 06 · Extraction Bay</span>
+                    <h2>Data Extraction</h2>
+                    <p>Securely export encrypted payloads for off-network storage.</p>
+                </div>
+                <div class="export-options">
+                    <button id="export-json-btn" class="btn-primary">
+                        <i class="fas fa-download"></i>
+                        Export as JSON
+                    </button>
+                    <button id="export-csv-btn" class="btn-secondary">
+                        <i class="fas fa-file-csv"></i>
+                        Export as CSV
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Add/Edit Credential Modal -->
+    <div id="credential-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Credential</h3>
+            </div>
+            <div class="modal-body">
+                <form id="credential-form">
+                    <input type="hidden" id="credential-id" name="id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service-name">Service Name *</label>
+                            <input type="text" id="service-name" name="service" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <div class="password-input-group">
+                                <input type="password" id="password" name="password" required>
+                                <button type="button" id="toggle-password" class="password-toggle" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="group">Group</label>
+                            <select id="group" name="group">
+                                <option value="">No Group</option>
+                                <option value="personal">Personal</option>
+                                <option value="work">Work</option>
+                                <option value="banking">Banking</option>
+                                <option value="social">Social</option>
+                                <option value="shopping">Shopping</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="url">URL</label>
+                        <input type="url" id="url" name="url" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="favorite" name="favorite"> Mark as Favorite
+                        </label>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="credential-cancel-btn" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Credential</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="settings-title">Settings</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-content">
+                    <div class="setting-group">
+                        <h4>Security</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="auto-lock"> Auto-lock after inactivity
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="lock-timeout">Lock timeout (minutes):</label>
+                            <input type="number" id="lock-timeout" min="1" max="60" value="15">
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4>Appearance</h4>
+                        <div class="setting-item">
+                            <label for="theme-select">Theme:</label>
+                            <select id="theme-select">
+                                <option value="system">System</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="enable-animations" checked> Enable animations
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4>General</h4>
+                        <div class="setting-item">
+                            <label for="items-per-page">Items per page:</label>
+                            <input type="number" id="items-per-page" min="5" max="100" value="20">
+                        </div>
+                        <div class="setting-item">
+                            <label for="export-default">Default export format:</label>
+                            <select id="export-default">
+                                <option value="json">JSON</option>
+                                <option value="csv">CSV</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <button id="lock-now-btn" class="btn-secondary">Lock Now</button>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4>Data Structures</h4>
+                        <div class="setting-item">
+                            <button id="clear-data-btn" class="btn-danger">Clear All Data</button>
+                        </div>
+                        <!-- Performance button removed -->
+                    </div>
+                </div>
+                <div class="modal-actions modal-actions--settings">
+                    <button type="button" id="settings-cancel-btn" class="btn-secondary">Close</button>
+                    <button type="button" id="settings-save-btn" class="btn-primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recovery Bin Modal -->
+    <div id="recovery-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="recovery-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="recovery-modal-title"><i class="fas fa-trash-restore"></i> Credential Recovery Bin</h3>
+                <button type="button" class="modal-close-btn" aria-label="Close recovery bin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="recovery-info">Recover deleted credentials from the undo stack (max 50 items)</p>
+                <div id="recovery-list" class="recovery-items-list">
+                    <!-- Deleted credentials will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

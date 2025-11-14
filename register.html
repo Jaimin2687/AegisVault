@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisVault · Provision Access</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="auth-body">
+    <div class="cosmic-field" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <span class="orb orb-4"></span>
+    </div>
+
+    <header class="command-header" role="banner">
+        <div class="header-inner">
+            <div class="command-identity">
+                <span class="logo-emblem" aria-hidden="true">
+                    <i class="fas fa-shield-alt"></i>
+                </span>
+                <div class="logo-copy">
+                    <span class="logo-title">AegisVault Command</span>
+                    <span class="logo-subtitle">Access Provisioning</span>
+                </div>
+            </div>
+            <div class="command-status" aria-label="Onboarding telemetry">
+                <span class="console-chip console-chip--status"><i class="fas fa-user-plus" aria-hidden="true"></i> New Operative</span>
+                <span class="console-chip"><i class="fas fa-lock" aria-hidden="true"></i> AES-256 Shield</span>
+                <span class="console-chip"><i class="fas fa-network-wired" aria-hidden="true"></i> Vault Sync Ready</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-main" role="main">
+        <section class="auth-card glass-panel" aria-labelledby="register-title">
+            <div class="section-lead">
+                <span class="section-tag">New operative</span>
+                <h1 id="register-title">Provision your secure account</h1>
+                <p>Spin up your vault identity and sync with command. Your credentials stay encrypted from the first handshake.</p>
+            </div>
+
+            <form id="register-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                        <input type="text" id="username" name="username" required minlength="3" maxlength="20" placeholder="Choose your codename">
+                    </div>
+                    <div id="username-status" class="input-status" aria-live="polite"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email <span class="text-optional">(Optional)</span></label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+                        <input type="email" id="email" name="email" placeholder="agent@aegis.network">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                        <input type="password" id="password" name="password" required minlength="8" placeholder="Create a resilient cipher">
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div id="strength-indicator" class="strength-fill"></div>
+                        </div>
+                        <span id="strength-text">Password strength</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                        <input type="password" id="confirm-password" name="confirm_password" required placeholder="Confirm your cipher">
+                    </div>
+                    <div id="password-match" class="input-status" aria-live="polite"></div>
+                </div>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#" id="terms-link">Terms of Service</a></label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-submit" id="register-btn">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    Initiate account
+                </button>
+            </form>
+
+            <p class="aux-link">Already deployed? <a href="login.php">Return to the clearance gate</a></p>
+            <div id="message" class="inline-message" role="status" aria-live="polite"></div>
+
+            <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
+                <div class="spinner" role="status" aria-label="Processing"></div>
+                <p>Creating your account...</p>
+            </div>
+        </section>
+
+        <aside class="intel-card glass-panel" aria-label="Vault capabilities">
+            <div class="section-lead">
+                <span class="section-tag">Mission intel</span>
+                <h2>Why agents trust AegisVault</h2>
+                <p>Onboarding grants you the same aurora-shielded environment powering the dashboard control room.</p>
+            </div>
+            <div class="intel-grid">
+                <article class="intel-item">
+                    <div class="intel-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <div>
+                        <h3>Structured command</h3>
+                        <p>Credential storage orchestrated by bespoke data-structure pipelines for constant-time retrieval.</p>
+                    </div>
+                </article>
+                <article class="intel-item">
+                    <div class="intel-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <div>
+                        <h3>End-to-end secrecy</h3>
+                        <p>AES-256 encryption blankets your data the moment it enters the system.</p>
+                    </div>
+                </article>
+                <article class="intel-item">
+                    <div class="intel-icon" aria-hidden="true"><i class="fas fa-globe"></i></div>
+                    <div>
+                        <h3>Global sync</h3>
+                        <p>Deploy credentials across devices with the same telemetry controls as the dashboard console.</p>
+                    </div>
+                </article>
+            </div>
+        </aside>
+    </main>
+
+    <div id="terms-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="terms-title">Terms of Service</h3>
+                <button type="button" class="modal-close" aria-label="Close terms panel">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Acceptance of Terms</h4>
+                <p>By using AegisVault, you agree to these terms of service.</p>
+
+                <h4>2. Data Security</h4>
+                <p>Your data is encrypted and stored securely. We do not have access to your passwords.</p>
+
+                <h4>3. User Responsibility</h4>
+                <p>You are responsible for maintaining the confidentiality of your account credentials.</p>
+
+                <h4>4. Service Availability</h4>
+                <p>While we strive for high availability, we do not guarantee uninterrupted service.</p>
+
+                <h4>5. Data Privacy</h4>
+                <p>Your data remains private and is not shared with third parties.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="register.js"></script>
+</body>
+</html>
